@@ -288,6 +288,7 @@ proc testEnded(testResult: TestResult) =
   ## Broadcast test end event to all registered formatters.
   for formatter in formatters:
     formatter.testEnded(testResult)
+  currentTestName.reset()
 
 proc suiteEnded() =
   ## Broadcast suite end event to all registered formatters.
