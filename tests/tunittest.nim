@@ -296,7 +296,7 @@ suite "abortOnError":
     check "never reached" notin output
 
   test "failure is printed on early exit with global abortOnError":
-    let (output, exitCode) = execCmdEx("UNITTEST2_ABORT_ON_ERROR=1 nim c -r tests/abortonerror.nim")
+    let (output, exitCode) = execCmdEx("nim c -d:nimUnittestAbortOnError=on -r tests/abortonerror.nim")
 
     check exitCode != 0
     check "Check failed: 1 + 1 == 3" in output
