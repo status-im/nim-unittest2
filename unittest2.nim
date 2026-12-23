@@ -310,6 +310,23 @@ proc testRunEnded() =
   for formatter in formatters:
     testRunEnded(formatter)
 
+proc abortTestRun() =
+  ## Report the current test as failed, then quit.
+  # Broadcast the failure as a test result so it is printed even though
+  # the test body is aborted before the normal testEnded call.
+  testEnded(TestResult(
+    suiteName: currentSuite,
+    testName: currentTestName,
+    status: testStatus,
+    duration: DurationZero
+  ))
+  when collect and not isolate:
+    # Scheduled tests run from an exit proc: `quit` won't get to `testRunEnded`
+    if currentSuite.len > 0:
+      suiteEnded()
+      testRunEnded()
+  quit(1)
+
 proc addOutputFormatter*(formatter: OutputFormatter) =
   ## Add an output formatter used for all subsequent reporting events.
   formatters.add(formatter)
@@ -1117,16 +1134,7 @@ template fail* =
       else:
         formatter.failureOccurred(checkpoints, "")
 
-    if abortOnError:
-      # Broadcast the failure as a test result so it is printed even though
-      # the test body is aborted before the normal testEnded call.
-      testEnded(TestResult(
-        suiteName: currentSuite,
-        testName: currentTestName,
-        status: testStatus,
-        duration: DurationZero
-      ))
-      quit(1)
+    if abortOnError: abortTestRun()
 
     checkpoints.reset()
 
