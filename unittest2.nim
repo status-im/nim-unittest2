@@ -284,7 +284,6 @@ proc testStarted(name: string) =
   ## Broadcast test start event to all registered formatters.
   currentTestName = name
   currentTestStart = getMonoTime()
-  isRunningTest = true
   for formatter in formatters:
     formatter.testStarted(name)
 
@@ -322,9 +321,7 @@ proc abortTestRun() =
     suiteName: currentSuite,
     testName: currentTestName,
     status: testStatus,
-    duration:
-      if isRunningTest: getMonoTime() - currentTestStart
-      else: DurationZero # Failed outside of a test
+    duration: getMonoTime() - currentTestStart
   ))
   when collect and not isolate:
     # Scheduled tests run from an exit proc: `quit` won't get to `testRunEnded`
@@ -1136,9 +1133,15 @@ template fail* =
         echo("\n")
     quit 1
   else:
+    bind testStarted
+
     testStatus = TestStatus.FAILED
 
     exitProcs.setProgramResult(1)
+
+    if abortOnError and not isRunningTest:
+      # Do not report the failure as part of the previous test
+      testStarted("")
 
     for formatter in formatters:
       let formatter = formatter # avoid lent iterator
@@ -1191,6 +1194,7 @@ proc runDirect(test: Test) =
     outerTestStart = currentTestStart
     wasRunningTest = isRunningTest
     startTime = getMonoTime()
+  isRunningTest = true
   testStarted(test.testName)
 
   # TODO this annotation works around a limitation where we know that we only
