@@ -213,6 +213,7 @@ var
   currentSuite {.threadvar.}: string
   currentTestName {.threadvar.}: string
   currentTestStart {.threadvar.}: MonoTime
+  isRunningTest {.threadvar.}: bool
   testStatus {.threadvar.}: TestStatus
 
 when collect:
@@ -283,6 +284,7 @@ proc testStarted(name: string) =
   ## Broadcast test start event to all registered formatters.
   currentTestName = name
   currentTestStart = getMonoTime()
+  isRunningTest = true
   for formatter in formatters:
     formatter.testStarted(name)
 
@@ -321,12 +323,12 @@ proc abortTestRun() =
     testName: currentTestName,
     status: testStatus,
     duration:
-      if currentTestName.len > 0: getMonoTime() - currentTestStart
+      if isRunningTest: getMonoTime() - currentTestStart
       else: DurationZero # Failed outside of a test
   ))
   when collect and not isolate:
     # Scheduled tests run from an exit proc: `quit` won't get to `testRunEnded`
-    if currentSuite.len > 0:
+    if isRunningTest:
       suiteEnded()
       suiteRunEnded()
       testRunEnded()
@@ -1187,6 +1189,7 @@ proc runDirect(test: Test) =
   let
     outerTestName = currentTestName
     outerTestStart = currentTestStart
+    wasRunningTest = isRunningTest
     startTime = getMonoTime()
   testStarted(test.testName)
 
@@ -1208,6 +1211,7 @@ proc runDirect(test: Test) =
 
   currentTestName = outerTestName
   currentTestStart = outerTestStart
+  isRunningTest = wasRunningTest
 
 template runtimeTest*(nameParam: string, body: untyped) =
   ## Define a test case that runs only at runtime.
