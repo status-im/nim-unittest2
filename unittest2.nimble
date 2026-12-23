@@ -58,6 +58,8 @@ task test, "Run all tests":
   run "", "tests/tcompactdots"
   run "-d:unittest2CompactDots=true", "tests/tcompactdots"
 
+  run "", "tests/tabortonerror"
+
 task test_asan, "Run all tests with ASAN":
   if platform != "x86":
     # https://clang.llvm.org/docs/AddressSanitizer.html

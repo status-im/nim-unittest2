@@ -211,6 +211,9 @@ var
   testsFilters {.threadvar.}: HashSet[string]
 
   currentSuite {.threadvar.}: string
+  currentTestName {.threadvar.}: string
+  currentTestStart {.threadvar.}: MonoTime
+  isRunningTest {.threadvar.}: bool
   testStatus {.threadvar.}: TestStatus
 
 when collect:
@@ -273,11 +276,14 @@ when collect:
 
 proc suiteStarted(name: string) =
   ## Broadcast suite start event to all registered formatters.
+  currentSuite = name
   for formatter in formatters:
     formatter.suiteStarted(name)
 
 proc testStarted(name: string) =
   ## Broadcast test start event to all registered formatters.
+  currentTestName = name
+  currentTestStart = getMonoTime()
   for formatter in formatters:
     formatter.testStarted(name)
 
@@ -306,6 +312,24 @@ proc testRunEnded() =
 
   for formatter in formatters:
     testRunEnded(formatter)
+
+proc abortTestRun() =
+  ## Report the current test as failed, then quit.
+  # Broadcast the failure as a test result so it is printed even though
+  # the test body is aborted before the normal testEnded call.
+  testEnded(TestResult(
+    suiteName: currentSuite,
+    testName: currentTestName,
+    status: testStatus,
+    duration: getMonoTime() - currentTestStart
+  ))
+  when collect:
+    # Scheduled tests run from an exit proc: `quit` won't get to `testRunEnded`
+    if isRunningTest:
+      suiteEnded()
+      suiteRunEnded()
+      testRunEnded()
+  quit(1)
 
 proc addOutputFormatter*(formatter: OutputFormatter) =
   ## Add an output formatter used for all subsequent reporting events.
@@ -702,6 +726,15 @@ method testRunEnded*(formatter: ConsoleOutputFormatter) =
       (formatter.outputLevel == FAILURES and
         formatter.statuses[TestStatus.FAILED] > 0):
     return
+
+  if formatter.outputLevel == COMPACT:
+    # `suiteEnded` only prints failures that happened inside of a suite
+    for testResult in formatter.results:
+      if testResult.status == TestStatus.FAILED:
+        echo ""
+        formatter.printFailureInfo(testResult)
+        formatter.printTestResultStatus(testResult)
+        echo ""
 
   let totalDurStr = formatDuration(formatter.totalDuration, false)
 
@@ -1100,9 +1133,15 @@ template fail* =
         echo("\n")
     quit 1
   else:
+    bind testStarted
+
     testStatus = TestStatus.FAILED
 
     exitProcs.setProgramResult(1)
+
+    if abortOnError and not isRunningTest:
+      # Do not report the failure as part of the previous test
+      testStarted("")
 
     for formatter in formatters:
       let formatter = formatter # avoid lent iterator
@@ -1114,7 +1153,7 @@ template fail* =
       else:
         formatter.failureOccurred(checkpoints, "")
 
-    if abortOnError: quit(1)
+    if abortOnError: abortTestRun()
 
     checkpoints.reset()
 
@@ -1150,7 +1189,12 @@ proc runDirect(test: Test) =
       suiteStarted(test.suiteName)
       currentSuite = test.suiteName
 
-  let startTime = getMonoTime()
+  let
+    outerTestName = currentTestName
+    outerTestStart = currentTestStart
+    wasRunningTest = isRunningTest
+    startTime = getMonoTime()
+  isRunningTest = true
   testStarted(test.testName)
 
   # TODO this annotation works around a limitation where we know that we only
@@ -1168,6 +1212,10 @@ proc runDirect(test: Test) =
     status: status,
     duration: duration
   ))
+
+  currentTestName = outerTestName
+  currentTestStart = outerTestStart
+  isRunningTest = wasRunningTest
 
 template runtimeTest*(nameParam: string, body: untyped) =
   ## Define a test case that runs only at runtime.
@@ -1418,8 +1466,8 @@ macro check*(conditions: untyped): untyped =
 
 template require*(conditions: untyped) =
   ## Same as `check` except any failed test causes the program to quit
-  ## immediately. Any teardown statements are not executed and the failed
-  ## test output is not generated.
+  ## immediately. Any teardown statements are not executed, but the failed
+  ## test output is still generated before quitting.
   when nimvm:
     check conditions
   else:
@@ -1475,7 +1523,7 @@ proc disableParamFiltering* {.deprecated:
   discard
 
 when unittest2PreviewIsolate:
-  import std/[osproc, strtabs]
+  import std/osproc
   proc runIsolated(test: Test) =
     ## Run one test in a child process and capture combined output.
     # Run test in an isolated process - this has the advantage that we can
@@ -1493,12 +1541,11 @@ when unittest2PreviewIsolate:
     let startTime = getMonoTime()
     testStarted(test.testName)
 
+    putEnv("UNITTEST2_ISOLATED", "1") # Inherited by the child process
+
     let runner = startProcess(
       getAppFilename2(),
       args = [test.suiteName & "::" & test.testName],
-      env = newStringTable(
-        "UNITTEST2_ISOLATED", "1",
-        StringTableMode.modeCaseSensitive),
       options = {poStdErrToStdOut})
 
     close(runner.inputStream) # EOF so the test doesn't think it'll get input
@@ -1544,7 +1591,7 @@ when unittest2PreviewIsolate:
         ##   capture easily
 
   if isolated:
-    formatters.add(IsolatedFormatter())
+    formatters = @[OutputFormatter(IsolatedFormatter())]
 
   method failureOccurred*(formatter: IsolatedFormatter,
                           checkpoints: seq[string], stackTrace: string) =
