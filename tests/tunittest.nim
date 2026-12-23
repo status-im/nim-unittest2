@@ -303,6 +303,13 @@ suite "abortOnError":
     check "[FAILED " in output
     check count(output, "[Summary]") == 1
 
+  test "require failure outside of a suite is printed on early exit":
+    let (output, exitCode) = execCmdEx("nim c -r tests/abortonerroroutside.nim --output-level=COMPACT")
+
+    check exitCode != 0
+    check "Check failed: 1 + 1 == 3" in output
+    check "[FAILED " in output
+
   test "failure is printed on early exit with global abortOnError":
     let (output, exitCode) = execCmdEx("nim c -d:nimUnittestAbortOnError=on -r tests/abortonerrorglobal.nim --output-level=VERBOSE")
 

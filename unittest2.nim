@@ -728,6 +728,15 @@ method testRunEnded*(formatter: ConsoleOutputFormatter) =
         formatter.statuses[TestStatus.FAILED] > 0):
     return
 
+  if formatter.outputLevel == COMPACT:
+    # `suiteEnded` only prints failures that happened inside of a suite
+    for testResult in formatter.results:
+      if testResult.status == TestStatus.FAILED:
+        echo ""
+        formatter.printFailureInfo(testResult)
+        formatter.printTestResultStatus(testResult)
+        echo ""
+
   let totalDurStr = formatDuration(formatter.totalDuration, false)
 
   try:
