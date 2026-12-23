@@ -329,6 +329,7 @@ proc abortTestRun() =
     # Scheduled tests run from an exit proc: `quit` won't get to `testRunEnded`
     if currentSuite.len > 0:
       suiteEnded()
+      suiteRunEnded()
       testRunEnded()
   quit(1)
 
