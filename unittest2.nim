@@ -1523,7 +1523,7 @@ proc disableParamFiltering* {.deprecated:
   discard
 
 when unittest2PreviewIsolate:
-  import std/[osproc, strtabs]
+  import std/osproc
   proc runIsolated(test: Test) =
     ## Run one test in a child process and capture combined output.
     # Run test in an isolated process - this has the advantage that we can
@@ -1541,12 +1541,11 @@ when unittest2PreviewIsolate:
     let startTime = getMonoTime()
     testStarted(test.testName)
 
+    putEnv("UNITTEST2_ISOLATED", "1") # Inherited by the child process
+
     let runner = startProcess(
       getAppFilename2(),
       args = [test.suiteName & "::" & test.testName],
-      env = newStringTable(
-        "UNITTEST2_ISOLATED", "1",
-        StringTableMode.modeCaseSensitive),
       options = {poStdErrToStdOut})
 
     close(runner.inputStream) # EOF so the test doesn't think it'll get input
