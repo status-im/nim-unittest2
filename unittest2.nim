@@ -290,7 +290,6 @@ proc testEnded(testResult: TestResult) =
   ## Broadcast test end event to all registered formatters.
   for formatter in formatters:
     formatter.testEnded(testResult)
-  currentTestName.reset()
 
 proc suiteEnded() =
   ## Broadcast suite end event to all registered formatters.
@@ -1185,7 +1184,10 @@ proc runDirect(test: Test) =
       suiteStarted(test.suiteName)
       currentSuite = test.suiteName
 
-  let startTime = getMonoTime()
+  let
+    outerTestName = currentTestName
+    outerTestStart = currentTestStart
+    startTime = getMonoTime()
   testStarted(test.testName)
 
   # TODO this annotation works around a limitation where we know that we only
@@ -1203,6 +1205,9 @@ proc runDirect(test: Test) =
     status: status,
     duration: duration
   ))
+
+  currentTestName = outerTestName
+  currentTestStart = outerTestStart
 
 template runtimeTest*(nameParam: string, body: untyped) =
   ## Define a test case that runs only at runtime.
