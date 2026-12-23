@@ -17,47 +17,47 @@ nim	OutputFormatter	unittest2.html#OutputFormatter	type OutputFormatter		134
 nim	ConsoleOutputFormatter	unittest2.html#ConsoleOutputFormatter	type ConsoleOutputFormatter		138
 nim	JUnitOutputFormatter	unittest2.html#JUnitOutputFormatter	type JUnitOutputFormatter		191
 nim	abortOnError	unittest2.html#abortOnError	var abortOnError		203
-nim	suiteStarted	unittest2.html#suiteStarted.e,OutputFormatter,string	method suiteStarted(formatter: OutputFormatter; suiteName: string)		233
-nim	testStarted	unittest2.html#testStarted.e,OutputFormatter,string	method testStarted(formatter: OutputFormatter; testName: string)		237
-nim	failureOccurred	unittest2.html#failureOccurred.e,OutputFormatter,seq[string],string	method failureOccurred(formatter: OutputFormatter; checkpoints: seq[string];\n                stackTrace: string)		241
-nim	testEnded	unittest2.html#testEnded.e,OutputFormatter,TestResult	method testEnded(formatter: OutputFormatter; testResult: TestResult)		248
-nim	suiteEnded	unittest2.html#suiteEnded.e,OutputFormatter	method suiteEnded(formatter: OutputFormatter)		252
-nim	testRunEnded	unittest2.html#testRunEnded.e,OutputFormatter	method testRunEnded(formatter: OutputFormatter)		263
-nim	addOutputFormatter	unittest2.html#addOutputFormatter,OutputFormatter	proc addOutputFormatter(formatter: OutputFormatter)		310
-nim	resetOutputFormatters	unittest2.html#resetOutputFormatters	proc resetOutputFormatters()		314
-nim	newConsoleOutputFormatter	unittest2.html#newConsoleOutputFormatter,OutputLevel	proc newConsoleOutputFormatter(outputLevel: OutputLevel = outputLevelDefault;\n                          colorOutput = true): ConsoleOutputFormatter		318
-nim	defaultConsoleFormatter	unittest2.html#defaultConsoleFormatter	proc defaultConsoleFormatter(): ConsoleOutputFormatter		372
-nim	suiteStarted	unittest2.html#suiteStarted.e,ConsoleOutputFormatter,string	method suiteStarted(formatter: ConsoleOutputFormatter; suiteName: string)		433
-nim	testStarted	unittest2.html#testStarted.e,ConsoleOutputFormatter,string	method testStarted(formatter: ConsoleOutputFormatter; testName: string)		465
-nim	failureOccurred	unittest2.html#failureOccurred.e,ConsoleOutputFormatter,seq[string],string	method failureOccurred(formatter: ConsoleOutputFormatter; checkpoints: seq[string];\n                stackTrace: string)		491
-nim	dotProgression	unittest2.html#dotProgression	const dotProgression		553
-nim	successDisplay	unittest2.html#successDisplay,int	proc successDisplay(n: int): string		558
-nim	testEnded	unittest2.html#testEnded.e,ConsoleOutputFormatter,TestResult	method testEnded(formatter: ConsoleOutputFormatter; testResult: TestResult)		597
-nim	suiteEnded	unittest2.html#suiteEnded.e,ConsoleOutputFormatter	method suiteEnded(formatter: ConsoleOutputFormatter)		651
-nim	testRunEnded	unittest2.html#testRunEnded.e,ConsoleOutputFormatter	method testRunEnded(formatter: ConsoleOutputFormatter)		700
-nim	newJUnitOutputFormatter	unittest2.html#newJUnitOutputFormatter,Stream	proc newJUnitOutputFormatter(stream: Stream): JUnitOutputFormatter		747
-nim	suiteStarted	unittest2.html#suiteStarted.e,JUnitOutputFormatter,string	method suiteStarted(formatter: JUnitOutputFormatter; suiteName: string)		771
-nim	testStarted	unittest2.html#testStarted.e,JUnitOutputFormatter,string	method testStarted(formatter: JUnitOutputFormatter; testName: string)		775
-nim	failureOccurred	unittest2.html#failureOccurred.e,JUnitOutputFormatter,seq[string],string	method failureOccurred(formatter: JUnitOutputFormatter; checkpoints: seq[string];\n                stackTrace: string)		778
-nim	testEnded	unittest2.html#testEnded.e,JUnitOutputFormatter,TestResult	method testEnded(formatter: JUnitOutputFormatter; testResult: TestResult)		787
-nim	suiteEnded	unittest2.html#suiteEnded.e,JUnitOutputFormatter	method suiteEnded(formatter: JUnitOutputFormatter)		790
-nim	testRunEnded	unittest2.html#testRunEnded.e,JUnitOutputFormatter	method testRunEnded(formatter: JUnitOutputFormatter)		852
-nim	parseParameters	unittest2.html#parseParameters,openArray[string]	proc parseParameters(args: openArray[string])		929
-nim	suite	unittest2.html#suite.t,string,untyped	template suite(nameParam: string; body: untyped)		991
-nim	checkpoint	unittest2.html#checkpoint.t,string	template checkpoint(msg: string)		1061
-nim	fail	unittest2.html#fail.t	template fail()		1081
-nim	skip	unittest2.html#skip.t	template skip()		1121
-nim	runtimeTest	unittest2.html#runtimeTest.t,string,untyped	template runtimeTest(nameParam: string; body: untyped)		1172
-nim	staticTest	unittest2.html#staticTest.t,string,untyped	template staticTest(nameParam: string; body: untyped)		1240
-nim	dualTest	unittest2.html#dualTest.t,string,untyped	template dualTest(nameParam: string; body: untyped)		1252
-nim	test	unittest2.html#test.t,string,untyped	template test(nameParam: string; body: untyped)		1262
-nim	check	unittest2.html#check.m,untyped	macro check(conditions: untyped): untyped		1299
-nim	require	unittest2.html#require.t,untyped	template require(conditions: untyped)		1419
-nim	expect	unittest2.html#expect.m,varargs[typed],untyped	macro expect(exceptions: varargs[typed]; body: untyped): untyped		1432
-nim	disableParamFiltering	unittest2.html#disableParamFiltering	proc disableParamFiltering()		1472
-nimgrp	testrunended	unittest2.html#testRunEnded-methods-all	method		263
-nimgrp	suitestarted	unittest2.html#suiteStarted-methods-all	method		233
-nimgrp	testended	unittest2.html#testEnded-methods-all	method		248
-nimgrp	failureoccurred	unittest2.html#failureOccurred-methods-all	method		241
-nimgrp	suiteended	unittest2.html#suiteEnded-methods-all	method		252
-nimgrp	teststarted	unittest2.html#testStarted-methods-all	method		237
+nim	suiteStarted	unittest2.html#suiteStarted.e,OutputFormatter,string	method suiteStarted(formatter: OutputFormatter; suiteName: string)		236
+nim	testStarted	unittest2.html#testStarted.e,OutputFormatter,string	method testStarted(formatter: OutputFormatter; testName: string)		240
+nim	failureOccurred	unittest2.html#failureOccurred.e,OutputFormatter,seq[string],string	method failureOccurred(formatter: OutputFormatter; checkpoints: seq[string];\n                stackTrace: string)		244
+nim	testEnded	unittest2.html#testEnded.e,OutputFormatter,TestResult	method testEnded(formatter: OutputFormatter; testResult: TestResult)		251
+nim	suiteEnded	unittest2.html#suiteEnded.e,OutputFormatter	method suiteEnded(formatter: OutputFormatter)		255
+nim	testRunEnded	unittest2.html#testRunEnded.e,OutputFormatter	method testRunEnded(formatter: OutputFormatter)		266
+nim	addOutputFormatter	unittest2.html#addOutputFormatter,OutputFormatter	proc addOutputFormatter(formatter: OutputFormatter)		334
+nim	resetOutputFormatters	unittest2.html#resetOutputFormatters	proc resetOutputFormatters()		338
+nim	newConsoleOutputFormatter	unittest2.html#newConsoleOutputFormatter,OutputLevel	proc newConsoleOutputFormatter(outputLevel: OutputLevel = outputLevelDefault;\n                          colorOutput = true): ConsoleOutputFormatter		342
+nim	defaultConsoleFormatter	unittest2.html#defaultConsoleFormatter	proc defaultConsoleFormatter(): ConsoleOutputFormatter		396
+nim	suiteStarted	unittest2.html#suiteStarted.e,ConsoleOutputFormatter,string	method suiteStarted(formatter: ConsoleOutputFormatter; suiteName: string)		457
+nim	testStarted	unittest2.html#testStarted.e,ConsoleOutputFormatter,string	method testStarted(formatter: ConsoleOutputFormatter; testName: string)		489
+nim	failureOccurred	unittest2.html#failureOccurred.e,ConsoleOutputFormatter,seq[string],string	method failureOccurred(formatter: ConsoleOutputFormatter; checkpoints: seq[string];\n                stackTrace: string)		515
+nim	dotProgression	unittest2.html#dotProgression	const dotProgression		577
+nim	successDisplay	unittest2.html#successDisplay,int	proc successDisplay(n: int): string		582
+nim	testEnded	unittest2.html#testEnded.e,ConsoleOutputFormatter,TestResult	method testEnded(formatter: ConsoleOutputFormatter; testResult: TestResult)		621
+nim	suiteEnded	unittest2.html#suiteEnded.e,ConsoleOutputFormatter	method suiteEnded(formatter: ConsoleOutputFormatter)		675
+nim	testRunEnded	unittest2.html#testRunEnded.e,ConsoleOutputFormatter	method testRunEnded(formatter: ConsoleOutputFormatter)		724
+nim	newJUnitOutputFormatter	unittest2.html#newJUnitOutputFormatter,Stream	proc newJUnitOutputFormatter(stream: Stream): JUnitOutputFormatter		780
+nim	suiteStarted	unittest2.html#suiteStarted.e,JUnitOutputFormatter,string	method suiteStarted(formatter: JUnitOutputFormatter; suiteName: string)		804
+nim	testStarted	unittest2.html#testStarted.e,JUnitOutputFormatter,string	method testStarted(formatter: JUnitOutputFormatter; testName: string)		808
+nim	failureOccurred	unittest2.html#failureOccurred.e,JUnitOutputFormatter,seq[string],string	method failureOccurred(formatter: JUnitOutputFormatter; checkpoints: seq[string];\n                stackTrace: string)		811
+nim	testEnded	unittest2.html#testEnded.e,JUnitOutputFormatter,TestResult	method testEnded(formatter: JUnitOutputFormatter; testResult: TestResult)		820
+nim	suiteEnded	unittest2.html#suiteEnded.e,JUnitOutputFormatter	method suiteEnded(formatter: JUnitOutputFormatter)		823
+nim	testRunEnded	unittest2.html#testRunEnded.e,JUnitOutputFormatter	method testRunEnded(formatter: JUnitOutputFormatter)		885
+nim	parseParameters	unittest2.html#parseParameters,openArray[string]	proc parseParameters(args: openArray[string])		962
+nim	suite	unittest2.html#suite.t,string,untyped	template suite(nameParam: string; body: untyped)		1024
+nim	checkpoint	unittest2.html#checkpoint.t,string	template checkpoint(msg: string)		1094
+nim	fail	unittest2.html#fail.t	template fail()		1114
+nim	skip	unittest2.html#skip.t	template skip()		1160
+nim	runtimeTest	unittest2.html#runtimeTest.t,string,untyped	template runtimeTest(nameParam: string; body: untyped)		1220
+nim	staticTest	unittest2.html#staticTest.t,string,untyped	template staticTest(nameParam: string; body: untyped)		1288
+nim	dualTest	unittest2.html#dualTest.t,string,untyped	template dualTest(nameParam: string; body: untyped)		1300
+nim	test	unittest2.html#test.t,string,untyped	template test(nameParam: string; body: untyped)		1310
+nim	check	unittest2.html#check.m,untyped	macro check(conditions: untyped): untyped		1347
+nim	require	unittest2.html#require.t,untyped	template require(conditions: untyped)		1467
+nim	expect	unittest2.html#expect.m,varargs[typed],untyped	macro expect(exceptions: varargs[typed]; body: untyped): untyped		1480
+nim	disableParamFiltering	unittest2.html#disableParamFiltering	proc disableParamFiltering()		1520
+nimgrp	testrunended	unittest2.html#testRunEnded-methods-all	method		266
+nimgrp	suitestarted	unittest2.html#suiteStarted-methods-all	method		236
+nimgrp	testended	unittest2.html#testEnded-methods-all	method		251
+nimgrp	failureoccurred	unittest2.html#failureOccurred-methods-all	method		244
+nimgrp	suiteended	unittest2.html#suiteEnded-methods-all	method		255
+nimgrp	teststarted	unittest2.html#testStarted-methods-all	method		240
