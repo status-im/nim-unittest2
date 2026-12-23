@@ -323,7 +323,7 @@ proc abortTestRun() =
     status: testStatus,
     duration: getMonoTime() - currentTestStart
   ))
-  when collect and not isolate:
+  when collect:
     # Scheduled tests run from an exit proc: `quit` won't get to `testRunEnded`
     if isRunningTest:
       suiteEnded()
@@ -1592,7 +1592,7 @@ when unittest2PreviewIsolate:
         ##   capture easily
 
   if isolated:
-    formatters.add(IsolatedFormatter())
+    formatters = @[OutputFormatter(IsolatedFormatter())]
 
   method failureOccurred*(formatter: IsolatedFormatter,
                           checkpoints: seq[string], stackTrace: string) =
