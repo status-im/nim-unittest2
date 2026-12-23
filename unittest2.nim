@@ -212,6 +212,7 @@ var
 
   currentSuite {.threadvar.}: string
   currentTestName {.threadvar.}: string
+  currentTestStart {.threadvar.}: MonoTime
   testStatus {.threadvar.}: TestStatus
 
 when collect:
@@ -281,6 +282,7 @@ proc suiteStarted(name: string) =
 proc testStarted(name: string) =
   ## Broadcast test start event to all registered formatters.
   currentTestName = name
+  currentTestStart = getMonoTime()
   for formatter in formatters:
     formatter.testStarted(name)
 
@@ -319,7 +321,9 @@ proc abortTestRun() =
     suiteName: currentSuite,
     testName: currentTestName,
     status: testStatus,
-    duration: DurationZero
+    duration:
+      if currentTestName.len > 0: getMonoTime() - currentTestStart
+      else: DurationZero # Failed outside of a test
   ))
   when collect and not isolate:
     # Scheduled tests run from an exit proc: `quit` won't get to `testRunEnded`
