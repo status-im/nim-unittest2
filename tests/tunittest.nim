@@ -288,7 +288,7 @@ suite "list tests":
 
 suite "abortOnError":
   test "require failure is printed on early exit":
-    let (output, exitCode) = execCmdEx("nim c -r tests/abortonerror.nim")
+    let (output, exitCode) = execCmdEx("nim c -r tests/abortonerror.nim --output-level=VERBOSE")
 
     check exitCode != 0
     check "Check failed: 1 + 1 == 3" in output
@@ -296,11 +296,12 @@ suite "abortOnError":
     check "never reached" notin output
 
   test "failure is printed on early exit with global abortOnError":
-    let (output, exitCode) = execCmdEx("nim c -d:nimUnittestAbortOnError=on -r tests/abortonerror.nim")
+    let (output, exitCode) = execCmdEx("nim c -d:nimUnittestAbortOnError=on -r tests/abortonerrorglobal.nim --output-level=VERBOSE")
 
     check exitCode != 0
     check "Check failed: 1 + 1 == 3" in output
     check "[FAILED " in output
+    check "never reached" notin output
 
 when unittest2ProcSuite:
   # Verify that suite works under strict push pragmas
