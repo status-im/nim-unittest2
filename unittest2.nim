@@ -229,7 +229,7 @@ when declared(stdout):
 when collect:
   method suiteRunStarted*(
       formatter: OutputFormatter, tests: OrderedTable[string, seq[Test]]) {.base, gcsafe.} =
-    ## Called when a round of running discovered suites starts. 
+    ## Called when a round of running discovered suites starts.
     ## This is only relevant in Collect-and-Run mode.
     discard
 
@@ -1217,11 +1217,18 @@ proc runDirect(test: Test) =
   currentTestStart = outerTestStart
   isRunningTest = wasRunningTest
 
+proc collectOrRun(test: Test) =
+  if shouldRun(test.suiteName, test.testName):
+    when collect:
+      tests.mgetOrPut(test.suiteName, default(seq[Test])).add(test)
+    else:
+      runDirect(test)
+
 template runtimeTest*(nameParam: string, body: untyped) =
   ## Define a test case that runs only at runtime.
-  ## This is useful for tests that require OS features, I/O, or other 
+  ## This is useful for tests that require OS features, I/O, or other
   ## functionality not available in the Nim VM.
-  bind collect, runDirect, shouldRun, checkpoints
+  bind collectOrRun, checkpoints
 
   proc runTest(suiteName, testName: string): TestStatus {.raises: [], gensym.} =
     testStatus = TestStatus.OK
@@ -1260,34 +1267,26 @@ template runtimeTest*(nameParam: string, body: untyped) =
 
     testStatus
 
-  let
-    localSuiteName =
+  # Variables here would be globals for tests at module level.
+  # In refc, Nim only supports up to 3'500 garbage collected globals.
+  collectOrRun(Test(
+    testName: nameParam,
+    suiteName:
       when declared(suiteName):
         suiteName
       else:
         if currentSuite.len > 0:
           currentSuite
         else:
-          instantiationInfo().filename
-    localTestName = nameParam
-  if shouldRun(localSuiteName, localTestName):
-    let
-      instance =
-        Test(
-          testName: localTestName, 
-          suiteName: localSuiteName, 
-          impl: runTest,
-          lineInfo: instantiationInfo().line,
-          filename: instantiationInfo().filename
-        )
-    when collect:
-      tests.mgetOrPut(localSuiteName, default(seq[Test])).add(instance)
-    else:
-      runDirect(instance)
+          instantiationInfo().filename,
+    impl: runTest,
+    lineInfo: instantiationInfo().line,
+    filename: instantiationInfo().filename
+  ))
 
 template staticTest*(nameParam: string, body: untyped) =
   ## Define a test case that runs only at compile-time in the Nim VM.
-  ## This is useful for verifying logic, constant folding, and 
+  ## This is useful for verifying logic, constant folding, and
   ## type-level transformations during compilation.
   static:
     block:
