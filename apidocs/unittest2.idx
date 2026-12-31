@@ -47,14 +47,14 @@ nim	suite	unittest2.html#suite.t,string,untyped	template suite(nameParam: string
 nim	checkpoint	unittest2.html#checkpoint.t,string	template checkpoint(msg: string)		1094
 nim	fail	unittest2.html#fail.t	template fail()		1114
 nim	skip	unittest2.html#skip.t	template skip()		1160
-nim	runtimeTest	unittest2.html#runtimeTest.t,string,untyped	template runtimeTest(nameParam: string; body: untyped)		1220
-nim	staticTest	unittest2.html#staticTest.t,string,untyped	template staticTest(nameParam: string; body: untyped)		1288
-nim	dualTest	unittest2.html#dualTest.t,string,untyped	template dualTest(nameParam: string; body: untyped)		1300
-nim	test	unittest2.html#test.t,string,untyped	template test(nameParam: string; body: untyped)		1310
-nim	check	unittest2.html#check.m,untyped	macro check(conditions: untyped): untyped		1347
-nim	require	unittest2.html#require.t,untyped	template require(conditions: untyped)		1467
-nim	expect	unittest2.html#expect.m,varargs[typed],untyped	macro expect(exceptions: varargs[typed]; body: untyped): untyped		1480
-nim	disableParamFiltering	unittest2.html#disableParamFiltering	proc disableParamFiltering()		1520
+nim	runtimeTest	unittest2.html#runtimeTest.t,string,untyped	template runtimeTest(nameParam: string; body: untyped)		1227
+nim	staticTest	unittest2.html#staticTest.t,string,untyped	template staticTest(nameParam: string; body: untyped)		1287
+nim	dualTest	unittest2.html#dualTest.t,string,untyped	template dualTest(nameParam: string; body: untyped)		1299
+nim	test	unittest2.html#test.t,string,untyped	template test(nameParam: string; body: untyped)		1309
+nim	check	unittest2.html#check.m,untyped	macro check(conditions: untyped): untyped		1346
+nim	require	unittest2.html#require.t,untyped	template require(conditions: untyped)		1466
+nim	expect	unittest2.html#expect.m,varargs[typed],untyped	macro expect(exceptions: varargs[typed]; body: untyped): untyped		1479
+nim	disableParamFiltering	unittest2.html#disableParamFiltering	proc disableParamFiltering()		1519
 nimgrp	testrunended	unittest2.html#testRunEnded-methods-all	method		266
 nimgrp	suitestarted	unittest2.html#suiteStarted-methods-all	method		236
 nimgrp	testended	unittest2.html#testEnded-methods-all	method		251
